@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카카와리 매거진 — 사업 모델 진단 케이스</title>
+<meta name="description" content="도달은 있는데 돈이 되지 않는 이유를 세 번의 가설 검증으로 좁혀 간 1인 미디어 사례">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#14202e;--body:#3a4552;--muted:#7a8491;--navy:#1f3a5f;--acc:#2f6db0;--hl:#c8553d;--bg2:#f4f6f9;--line:#dfe4ea;--grey:#b8c1cc}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',sans-serif;color:var(--body);font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased;background:#fff}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 36px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;gap:20px}
+nav .logo{font-weight:800;color:var(--ink);text-decoration:none;font-size:16px;white-space:nowrap}
+nav .logo span{color:var(--acc);font-weight:600;margin-left:6px;font-size:13px;letter-spacing:.08em}
+nav ul{display:flex;gap:20px;list-style:none;overflow-x:auto}
+nav ul a{font-size:13px;color:var(--body);text-decoration:none;white-space:nowrap}
+nav ul a:hover{color:var(--acc)}
+header.cover{padding:88px 0 64px;background:var(--navy);color:#fff}
+.kicker{font-size:12.5px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:#9fc0e6;margin-bottom:18px}
+header.cover h1{font-size:clamp(30px,4vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.015em;margin-bottom:18px}
+header.cover p.sub{font-size:18px;color:#d6e2f0;max-width:820px}
+header.cover .meta{margin-top:30px;font-size:14px;color:#a9bdd4;line-height:1.9}
+header.cover .meta a{color:#d6e2f0}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.tag{display:flex;gap:12px;align-items:baseline;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.tag .no{color:var(--muted);letter-spacing:.05em}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.38;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin-bottom:26px;max-width:960px}
+h3{font-size:17.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+p+p{margin-top:12px}
+strong{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{border-top:3px solid var(--navy);padding-top:14px}
+.kpi .v{font-size:32px;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.02em}
+.kpi .l{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+section.alt .box{background:#fff}
+.box.q{border-left:4px solid var(--hl)}
+.box .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.answer{background:var(--navy);color:#fff;border-radius:10px;padding:26px 28px;margin-bottom:28px}
+.answer .lbl{font-size:12px;font-weight:700;letter-spacing:.14em;color:#9fc0e6;margin-bottom:8px}
+.answer p{font-size:18.5px;line-height:1.65;font-weight:600}
+ol.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-size:13px;font-weight:800;color:var(--acc);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--bg2);border-bottom:2px solid var(--navy)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:#fdf3ef}
+.tblwrap{overflow-x:auto}
+.src{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px}
+.chart .ct{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.chart .cs{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{font-family:inherit}
+.tree{display:grid;grid-template-columns:200px 1fr;gap:0;align-items:stretch;font-size:14.5px}
+.tree .root{background:var(--navy);color:#fff;border-radius:10px;padding:18px;display:flex;align-items:center;font-weight:700;line-height:1.5}
+.tree .branches{display:flex;flex-direction:column;gap:14px;padding-left:28px;position:relative}
+.tree .branches::before{content:"";position:absolute;left:12px;top:24px;bottom:24px;border-left:2px solid var(--grey)}
+.br{display:grid;grid-template-columns:230px 1fr;gap:14px;position:relative}
+.br::before{content:"";position:absolute;left:-16px;top:22px;width:16px;border-top:2px solid var(--grey)}
+.br .n{background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:10px 14px;font-weight:700;color:var(--ink);line-height:1.45}
+.br .leaf{display:flex;flex-direction:column;gap:6px}
+.br .leaf div{background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 12px;line-height:1.5}
+.br .leaf div.y{border-color:var(--hl);background:#fdf3ef}
+.br .leaf div b{color:var(--hl);font-weight:700;margin-right:6px;font-size:12.5px}
+.legend{font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.imgrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.imgrow figure{flex:0 1 190px;max-width:190px}
+.imgrow img{width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line);border-radius:8px;display:block}
+.imgrow figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:16px;margin-top:8px}
+ul.dots li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;background:var(--acc);border-radius:1px}
+.lim li::before{background:var(--hl)}
+footer{padding:44px 0 60px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media(max-width:860px){
+ .wrap{padding:0 20px}.grid2,.grid3,.grid4,ol.steps{grid-template-columns:1fr}
+ .grid4{grid-template-columns:1fr 1fr}
+ .tree{grid-template-columns:1fr}.tree .branches{padding-left:22px;margin-top:14px}
+ .br{grid-template-columns:1fr}
+ nav ul{display:none}
+ section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">카카와리 매거진<span>CASE</span></a><ul><li><a href="#summary">요약</a></li><li><a href="#situation">문제</a></li><li><a href="#growth">도달</a></li><li><a href="#structure">구조화</a></li><li><a href="#tests">가설 검증</a></li><li><a href="#economics">단위경제</a></li><li><a href="#limits">한계</a></li></ul></div></nav>
+
+<header class="cover" id="top"><div class="wrap">
+  <div class="kicker">Case 01 · Business Model Diagnosis</div>
+  <h1>카카와리 매거진<br>도달은 있는데 돈이 되지 않는 이유를 세 번의 가설 검증으로 좁혀 간 사례</h1>
+  <p class="sub">누적 조회 7,900만 회의 인스타그램 매거진이 수익을 내지 못한 원인을 구조화하고, 단건 판매에서 구독 모델로 사업 모델을 바꾸기까지의 판단 과정과 숫자, 한계를 정리했습니다.</p>
+  <div class="meta">박시원 · 창설자·편집장 1인 · 2025.03 – 2026.01 (11개월)<br>
+  콘텐츠 중심 원본 포트폴리오: <a href="../">siwonpark124-coder.github.io/porfolio_kakawari</a></div>
+</div></header>
+
+<section id="summary"><div class="wrap">
+  <div class="tag"><span class="no">01</span>Executive Summary</div>
+  <div class="answer"><div class="lbl">결론</div>
+  <p>도달 부족은 포맷 전환으로 풀었지만, 단건 판매는 방문자 2,137명 중 5건(0.23%)에 그쳤습니다. 결제 장벽과 판매 채널을 바꿔 가며 가설을 하나씩 지운 끝에, 문제는 일회성 거래 구조에 있다고 판단하고 월 3,900원 구독 모델로 전환해 유료 구독자 56명을 모았습니다. 다만 사업으로 지속할 규모에는 이르지 못하고 2026년 1월 운영을 마쳤습니다.</p></div>
+  <div class="grid4">
+    <div class="kpi"><div class="v">7,900만 회</div><div class="l">11개월 누적 조회<br>누적 도달 4,570만</div></div>
+    <div class="kpi"><div class="v">0.23%</div><div class="l">자체 웹사이트 구매 전환율<br>방문 2,137명 · 주문 5건</div></div>
+    <div class="kpi"><div class="v">12.9원</div><div class="l">웹사이트 방문자 1명당 매출<br>사이트 월매출은 비용의 약 4분의 1</div></div>
+    <div class="kpi"><div class="v">56명</div><div class="l">월 3,900원 뉴스레터<br>유료 구독자</div></div>
+  </div>
+  <ol class="steps" style="margin-top:34px">
+    <li><h3>성장 문제 해결</h3>도달이 정체된 감성 콘텐츠를 경쟁 채널과 비교해, 공유하기 쉬운 팁형 텍스트 릴스로 포맷을 바꿨습니다.</li>
+    <li><h3>수익화 가설 검증</h3>상품, 결제 장벽, 거래 구조 순서로 가설을 세우고 판매 채널을 바꿔 가며 하나씩 검증했습니다.</li>
+    <li><h3>모델 전환과 한계</h3>구독 모델로 반복 매출 구조를 만들었지만, 신규 구독이 콘텐츠 발행량에 묶여 있다는 한계를 확인했습니다.</li>
+  </ol>
+</div></section>
+
+<section class="alt" id="situation"><div class="wrap">
+  <div class="tag"><span class="no">02</span>Situation · Complication</div>
+  <h2>도달 문제를 풀어 월 1,000만 회 조회를 넘겼지만, 매출은 거의 생기지 않았습니다</h2>
+  <div class="grid2">
+    <div>
+      <h3>상황</h3>
+      <ul class="dots">
+        <li>연애·인간관계를 다루는 인스타그램 매거진을 '신촌매거진'으로 시작, 기획부터 제작·발행·판매까지 1인 운영</li>
+        <li>초기 감성 문구 콘텐츠는 도달과 팔로워가 모두 정체</li>
+        <li>경쟁 채널 분석 후 팁형 텍스트 릴스로 전환, 3개월 만에 광고 없이 팔로워 5,000명, 2025.07 월 조회 1,148만 회</li>
+      </ul>
+      <h3 style="margin-top:22px">문제</h3>
+      <ul class="dots">
+        <li>심화 팁을 PDF 보고서·전자책으로 팔았지만 Gumroad 판매는 20건, 합계 $66.18</li>
+        <li>조회 규모에 비해 매출이 극히 작아, 콘텐츠를 계속 만들 경제적 근거가 없었음</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box q"><div class="lbl">핵심 질문</div>
+      <p style="font-size:18px;font-weight:700;color:var(--ink);line-height:1.6">월 수백만 회의 도달을 지속 가능한 매출로 바꾸려면, 퍼널의 어느 단계를 고쳐야 하는가</p></div>
+      <div class="imgrow">
+        <figure><img src="../images/early1.png" alt="전환 전 감성 콘텐츠" loading="lazy"><figcaption>전환 전: 감성 문구 콘텐츠</figcaption></figure>
+        <figure><img src="../images/reels-sample.png" alt="전환 후 텍스트형 릴스" loading="lazy"><figcaption>전환 후: 팁형 텍스트 릴스</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <p class="src">출처: Instagram 인사이트 원본(325개 게시물, 2025.01–2026.02), Gumroad 판매 데이터, 아임웹 관리자 누적 데이터(2025.06–09), 뉴스레터 플랫폼 구독자 통계.</p>
+</div></section>
+
+<section id="growth"><div class="wrap">
+  <div class="tag"><span class="no">03</span>Step 1 · Fixing Reach</div>
+  <h2>경쟁 채널과 비교해 보니 상위 채널은 '보내기 쉬운 실용 정보'로 반응을 얻고 있었고, 포맷 전환 후 월평균 조회가 3.5배로 늘었습니다</h2>
+  <div class="grid2">
+    <div class="tblwrap"><table>
+      <tr><th>비교 축</th><th>신촌매거진 (전환 전)</th><th>상위 경쟁 채널</th></tr>
+      <tr><td>제공 가치</td><td>감상, 공감</td><td>바로 써먹는 연애·관계 팁</td></tr>
+      <tr><td>포맷</td><td>감성 카드, 이미지 중심</td><td>캡션 중심 텍스트형 릴스</td></tr>
+      <tr><td>참여 장벽</td><td>좋아요·공유가 내 감정을 드러내는 행동이 되어 부담</td><td>친구에게 정보로 보내기 쉬움</td></tr>
+      <tr class="hl"><td>참여 지표</td><td>낮은 도달, 팔로워 정체</td><td>댓글·공유·저장이 평균 약 5배</td></tr>
+    </table>
+    <p style="margin-top:16px">판단: 포맷을 바꾸기 전에 먼저 독자가 이 매체에서 얻는 가치를 감상에서 쓸모로 바꿔야 한다고 봤습니다. 이후 역할이 다른 세 포맷(유입용 텍스트 릴스, 공유용 공감 카드, 구독 전환용 팁 캐러셀)으로 콘텐츠를 다시 짰습니다.</p></div>
+    <div class="chart"><div class="ct">월별 조회수 (만 회)</div><div class="cs">게시 시점 기준 집계 · 2025.01–02는 전환 전</div><svg viewBox="0 0 560 280" role="img"><rect x="20" y="12" width="75.7" height="228" fill="#f1f3f6"/><text x="57.9" y="24" font-size="10.5" fill="#7a8491" text-anchor="middle">전환 전</text><rect x="26.8" y="220.1" width="24.2" height="19.9" fill="#9aa9bb" rx="1.5"/><text x="38.9" y="215.1" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">114</text><text x="38.9" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">25.01</text><rect x="64.7" y="193.4" width="24.2" height="46.6" fill="#9aa9bb" rx="1.5"/><text x="76.8" y="188.4" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">266</text><text x="76.8" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">02</text><rect x="102.5" y="175.8" width="24.2" height="64.2" fill="#1f3a5f" rx="1.5"/><text x="114.6" y="170.8" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">367</text><text x="114.6" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">03</text><rect x="140.4" y="207.8" width="24.2" height="32.2" fill="#1f3a5f" rx="1.5"/><text x="152.5" y="202.8" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">184</text><text x="152.5" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">04</text><rect x="178.2" y="155.8" width="24.2" height="84.2" fill="#1f3a5f" rx="1.5"/><text x="190.4" y="150.8" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">481</text><text x="190.4" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">05</text><rect x="216.1" y="120.0" width="24.2" height="120.0" fill="#1f3a5f" rx="1.5"/><text x="228.2" y="115.0" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">686</text><text x="228.2" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">06</text><rect x="254.0" y="39.1" width="24.2" height="200.9" fill="#c8553d" rx="1.5"/><text x="266.1" y="34.1" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">1,148</text><text x="266.1" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">07</text><rect x="291.8" y="51.7" width="24.2" height="188.3" fill="#1f3a5f" rx="1.5"/><text x="303.9" y="46.7" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">1,076</text><text x="303.9" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">08</text><rect x="329.7" y="104.5" width="24.2" height="135.5" fill="#1f3a5f" rx="1.5"/><text x="341.8" y="99.5" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">774</text><text x="341.8" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">09</text><rect x="367.5" y="69.4" width="24.2" height="170.6" fill="#1f3a5f" rx="1.5"/><text x="379.6" y="64.4" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">975</text><text x="379.6" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">10</text><rect x="405.4" y="238.2" width="24.2" height="1.8" fill="#1f3a5f" rx="1.5"/><text x="417.5" y="233.2" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">10</text><text x="417.5" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">11</text><rect x="443.2" y="217.8" width="24.2" height="22.2" fill="#1f3a5f" rx="1.5"/><text x="455.4" y="212.8" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">127</text><text x="455.4" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">12</text><rect x="481.1" y="74.6" width="24.2" height="165.4" fill="#1f3a5f" rx="1.5"/><text x="493.2" y="69.6" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">945</text><text x="493.2" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">26.01</text><rect x="519.0" y="201.3" width="24.2" height="38.7" fill="#1f3a5f" rx="1.5"/><text x="531.1" y="196.3" font-size="10.5" font-weight="700" fill="#14202e" text-anchor="middle">221</text><text x="531.1" y="255" font-size="10.5" fill="#7a8491" text-anchor="middle">02</text><line x1="20" y1="240" x2="550" y2="240" stroke="#7a8491"/></svg></div>
+  </div>
+  <p class="src">전환 전 2개월 월평균 190만 회, 전환 후 첫 6개월(2025.03–08) 월평균 657만 회. 출처: Instagram 인사이트 원본(325개 게시물, 2025.01–2026.02), Gumroad 판매 데이터, 아임웹 관리자 누적 데이터(2025.06–09), 뉴스레터 플랫폼 구독자 통계.</p>
+</div></section>
+
+<section class="alt" id="structure"><div class="wrap">
+  <div class="tag"><span class="no">04</span>Problem Structuring</div>
+  <h2>매출 부진을 유입, 구매 전환, 반복 구매로 나누고, 고치기 쉬운 가설부터 순서대로 검증했습니다</h2>
+  <div class="tree">
+    <div class="root">도달은 큰데 왜 매출이 나지 않는가</div>
+    <div class="branches">
+      <div class="br"><div class="n">유입이 부족한가</div>
+        <div class="leaf"><div>월 수백만 회 도달, 판매 페이지 방문자 2,137명(4개월) → 1순위 원인에서 제외</div></div></div>
+      <div class="br"><div class="n">방문자가 사지 않는가</div>
+        <div class="leaf"><div class="y"><b>가설 1</b>상품이 니즈와 맞지 않는다 → 인기 팁을 심화한 상품으로 Gumroad 판매</div><div class="y"><b>가설 2</b>결제 장벽이 높다(카드 등록·달러 결제) → 원화 결제 자체 사이트 구축</div></div></div>
+      <div class="br"><div class="n">한 번 사고 끝나는가</div>
+        <div class="leaf"><div class="y"><b>가설 3</b>일회성 거래로는 매출이 쌓이지 않는다 → 월정액 구독 모델</div></div></div>
+    </div>
+  </div>
+  <p class="src">순서는 비용이 적게 드는 검증부터 정했습니다. 상품 판매는 Gumroad로 바로 시작할 수 있었고, 자체 사이트와 구독 모델은 구축 비용과 시간이 더 들었습니다.</p>
+</div></section>
+
+<section id="tests"><div class="wrap">
+  <div class="tag"><span class="no">05</span>Step 2 · Hypothesis Testing</div>
+  <h2>결제 장벽을 없애도 전환율은 0.23%에 머물러, 원인을 일회성 거래 구조로 좁혔습니다</h2>
+  <div class="tblwrap"><table>
+    <tr><th style="width:16%">단계</th><th style="width:24%">가설</th><th style="width:26%">실행</th><th style="width:20%">결과</th><th>판단</th></tr>
+    <tr><td><strong>1. Gumroad 직접 판매</strong></td><td>인기 팁을 심화한 보고서·전자책이면 팔린다</td><td>PDF 보고서와 전자책, ₩1,200–18,900 가격대</td><td>20건, $66.18<br>(건당 평균 약 $3.3)</td><td>수요는 일부 확인. 카드 등록과 달러 결제가 장벽으로 보임</td></tr>
+    <tr><td><strong>2. 아임웹 자체 사이트</strong></td><td>원화 결제와 전문 매체 이미지를 갖추면 전환이 오른다</td><td>원화 결제, 무료 보고서 일부 공개 후 심화 유료화, 이메일 수집</td><td>방문 2,137명, 주문 5건, 전환율 0.23%, 매출 27,560원</td><td>결제 장벽을 없애도 전환이 낮음. 사이트 연 구독비 대비 적자</td></tr>
+    <tr class="hl"><td><strong>3. 뉴스레터 구독</strong></td><td>관계를 유지하는 월정액이 단건 구매의 한계를 메운다</td><td>월 3,900원, 1개월 무료 체험, 캐러셀 마지막 장 CTA</td><td>유료 구독자 56명</td><td>반복 매출 구조 확보. 동시에 상호명 이슈를 반영해 '카카와리'로 리브랜딩</td></tr>
+  </table></div>
+  <div class="grid2" style="margin-top:28px">
+    <div class="chart"><div class="ct">자체 웹사이트 구매 퍼널 (2025.06–09 누적)</div><div class="cs">페이지뷰 7,607 · 주문당 단가 5,512원</div><svg viewBox="0 0 560 230" role="img"><rect x="150" y="16" width="300.0" height="40" fill="#1f3a5f" rx="3"/><text x="140" y="41" font-size="13" fill="#3a4552" text-anchor="end">자체 웹사이트 방문자</text><text x="458.0" y="41" font-size="13.5" font-weight="700" fill="#14202e">2,137명</text><rect x="150" y="86" width="69.0" height="40" fill="#c8553d" rx="3"/><text x="140" y="111" font-size="13" fill="#3a4552" text-anchor="end">회원 가입</text><text x="227.0" y="111" font-size="13.5" font-weight="700" fill="#14202e">6명  (0.28%)</text><rect x="150" y="156" width="65.7" height="40" fill="#c8553d" rx="3"/><text x="140" y="181" font-size="13" fill="#3a4552" text-anchor="end">구매 주문</text><text x="223.7" y="181" font-size="13.5" font-weight="700" fill="#14202e">5건  (0.23%)</text><text x="150" y="226" font-size="11" fill="#7a8491">막대 길이는 비율의 4제곱근으로 줄여 표시 (실제 비율은 괄호 안)</text></svg></div>
+    <div class="imgrow" style="margin-top:0">
+      <figure style="max-width:100%;flex:1 1 100%"><img src="../images/site-data.png" alt="아임웹 관리자 누적 데이터 화면" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>아임웹 관리자 누적 데이터 원본 화면</figcaption></figure>
+    </div>
+  </div>
+  <p class="src">출처: Instagram 인사이트 원본(325개 게시물, 2025.01–2026.02), Gumroad 판매 데이터, 아임웹 관리자 누적 데이터(2025.06–09), 뉴스레터 플랫폼 구독자 통계.</p>
+</div></section>
+
+<section class="alt" id="economics"><div class="wrap">
+  <div class="tag"><span class="no">06</span>Unit Economics</div>
+  <h2>단건 판매는 사이트 비용의 약 4분의 1밖에 벌지 못했고, 구독 모델은 유료 구독자 12명이면 고정비를 넘는 구조였습니다</h2>
+  <div class="grid2">
+    <div>
+      <h3>① 매출 쪽 단위 지표</h3>
+      <div class="tblwrap"><table>
+        <tr><th>지표</th><th class="num">값</th><th>계산</th></tr>
+        <tr><td>Gumroad 건당 매출</td><td class="num">약 $3.3</td><td>$66.18 ÷ 20건</td></tr>
+        <tr><td>자체 사이트 주문당 단가</td><td class="num">5,512원</td><td>27,560원 ÷ 5건</td></tr>
+        <tr><td>자체 사이트 구매 전환율</td><td class="num">0.23%</td><td>5건 ÷ 2,137명</td></tr>
+        <tr class="hl"><td><strong>방문자 1명당 매출</strong></td><td class="num"><strong>12.9원</strong></td><td>주문당 단가 × 전환율</td></tr>
+        <tr><td>자체 사이트 월평균 매출</td><td class="num">6,890원</td><td>27,560원 ÷ 4개월</td></tr>
+        <tr><td>구독 1명당 월 매출</td><td class="num">3,900원</td><td>정가, 결제 수수료 전</td></tr>
+      </table></div>
+      <h3 style="margin-top:24px">② 월 고정비</h3>
+      <div class="tblwrap"><table>
+        <tr><th>항목</th><th class="num">월 비용</th><th>근거</th></tr>
+        <tr><td>아임웹 (자체 사이트)</td><td class="num">약 25,000원</td><td>연 약 30만 원을 월로 환산 (운영자 기억)</td></tr>
+        <tr><td>Canva Pro (디자인)</td><td class="num">9,900원</td><td>결제 영수증 (2025.06부터 매월)</td></tr>
+        <tr><td>스티비 스탠다드 (뉴스레터)</td><td class="num">8,900원</td><td>현재 공식 요금, 구독자 500명 이하 구간</td></tr>
+        <tr><td>Google AI Pro (Gemini)</td><td class="num">29,000원</td><td>결제 영수증, 실제 유료 결제는 2025.06·07 두 달</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>③ 손익 판단</h3>
+      <div class="tblwrap"><table>
+        <tr><th>판매 방식</th><th class="num">월 매출</th><th class="num">해당 월 고정비</th><th>판단</th></tr>
+        <tr><td>자체 사이트 단건 판매</td><td class="num">6,890원</td><td class="num">25,000원</td><td>사이트 비용만으로도 적자</td></tr>
+        <tr class="hl"><td>뉴스레터 구독</td><td class="num">3,900원 × 결제 인원</td><td class="num">43,800원</td><td>유료 구독자 12명부터 흑자</td></tr>
+      </table></div>
+      <p class="src">구독 기간 고정비 = 아임웹 25,000 + Canva 9,900 + 스티비 8,900원. Gemini는 2025.08부터 무료 체험이라 제외. 손익분기 43,800 ÷ 3,900 = 11.2명 → 12명. 결제 수수료와 운영 시간의 기회비용은 넣지 않았습니다.</p>
+      <p style="margin-top:16px">단건 판매로 사이트 비용을 메우려면 지금 전환율에서 월 방문자가 약 1,940명(25,000원 ÷ 12.9원) 필요했습니다. 판매가 몰린 7월 한 달을 빼면 월 방문자가 100명 안팎이어서 현실적인 목표가 아니라고 봤고, 같은 독자에게서 매달 매출이 나는 구독으로 옮겼습니다.</p>
+      <h3 style="margin-top:20px">확인하지 못한 숫자</h3>
+      <p>구독자 56명이 모두 결제했는지, 각자 몇 달 결제했는지는 기록이 남아 있지 않습니다. 누적 매출은 약 30만 원(순이익 아님)이어서, 구독 모델의 실제 이익과 고객 생애가치는 계산하지 못했습니다. 지금 다시 한다면 구독 코호트별 유지율부터 기록하겠습니다.</p>
+      <div class="imgrow"><figure style="max-width:100%;flex:1 1 100%"><img src="../images/subs-chart.png" alt="뉴스레터 구독자 월별 추이" loading="lazy" style="aspect-ratio:auto;object-fit:contain"><figcaption>구독자 월별 추이: 2025.11 57명 이후 증가 멈춤</figcaption></figure></div>
+    </div>
+  </div>
+  <p class="src">출처: Instagram 인사이트 원본(325개 게시물, 2025.01–2026.02), Gumroad 판매 데이터, 아임웹 관리자 누적 데이터(2025.06–09), 뉴스레터 플랫폼 구독자 통계. 비용: Google Play 결제 영수증(Canva, Google AI Pro), 스티비 공식 요금표(help.stibee.com, 2026.12 기준), 아임웹은 운영자 기억 기준 근사치.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <div class="tag"><span class="no">07</span>Limitations · What I'd Do Differently</div>
+  <h2>구독 모델은 반복 매출 구조를 만들었지만, 신규 구독이 콘텐츠 발행에 묶여 있어 규모를 키우지 못했습니다</h2>
+  <div class="grid2">
+    <div>
+      <h3>한계</h3>
+      <ul class="dots lim">
+        <li><strong>퍼널 측정 공백:</strong> 인스타그램에서 판매 페이지로 넘어간 클릭 수를 재지 않아, 도달에서 방문까지 어느 단계에서 가장 많이 빠졌는지 특정하지 못했습니다.</li>
+        <li><strong>작은 표본:</strong> 0.23%는 주문 5건에서 나온 값이고 5건 모두 7월에 몰려 있습니다. 가격 실험도 대조군 없이 진행했습니다.</li>
+        <li><strong>성장 정체:</strong> 구독자는 2025.11 57명에서 멈췄고, 같은 달 월 조회가 10만 회로 떨어진 시기와 겹칩니다. 신규 구독이 콘텐츠 도달에 의존하는 구조였습니다.</li>
+        <li><strong>비용 기록 부족:</strong> 당시에는 사이트 비용 대비로만 적자를 판단했고, 전체 고정비와 결제 수수료, 1인 운영 시간의 기회비용은 이번에 영수증과 요금표로 다시 맞춰 봤습니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>다시 한다면</h3>
+      <ul class="dots">
+        <li><strong>구축 전 수요 검증:</strong> 사이트를 만들기 전에 대기 명단이나 선결제로 지불 의사부터 확인하겠습니다.</li>
+        <li><strong>단계별 퍼널 지표:</strong> 도달 → 프로필 방문 → 링크 클릭 → 가입 → 결제를 같은 기간으로 맞춰 기록하겠습니다.</li>
+        <li><strong>유지율 중심 운영:</strong> 구독 모델에서는 해지율이 매출을 크게 좌우하므로, 월별 코호트 유지율을 핵심 지표로 두겠습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">출처: Instagram 인사이트 원본(325개 게시물, 2025.01–2026.02), Gumroad 판매 데이터, 아임웹 관리자 누적 데이터(2025.06–09), 뉴스레터 플랫폼 구독자 통계.</p>
+</div></section>
+
+<section class="alt" id="method"><div class="wrap">
+  <div class="tag"><span class="no">08</span>What This Case Shows</div>
+  <h2>이 케이스에서 쓴 방법</h2>
+  <div class="grid3">
+    <div class="box"><h3>문제 구조화</h3>매출 부진을 유입, 구매 전환, 반복 구매로 나누고 데이터로 1순위 원인을 좁혔습니다.</div>
+    <div class="box"><h3>가설 기반 검증</h3>검증 비용이 낮은 가설부터 세 번 실험하고, 결과마다 다음 가설을 정했습니다.</div>
+    <div class="box"><h3>단위경제 판단</h3>방문자당 매출과 구독 1명의 월 매출을 비교해 사업 모델 전환을 결정했습니다.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  박시원 · 카카와리 매거진 케이스 · <a href="../">콘텐츠 중심 원본 포트폴리오 보기</a> · <a href="https://siwonpark124-coder.github.io/portfolio_wons/consulting/">Case 02 원즈 WONS</a>
+</div></footer>
+
+</body>
+</html>
